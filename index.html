@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover Letter Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .preview-text {
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <div class="flex items-center gap-3 mb-4">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                </svg>
+                <h1 class="text-3xl font-bold text-slate-800">Cover Letter Editor</h1>
+            </div>
+            <p class="text-slate-600">Customize your cover letter by changing organization, location, and content</p>
+        </div>
+
+        <!-- Input Section -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Organization Name
+                    </label>
+                    <input
+                        type="text"
+                        id="organizationName"
+                        value="Anduril Industries"
+                        class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors"
+                        placeholder="Enter organization name..."
+                    />
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        Location
+                    </label>
+                    <input
+                        type="text"
+                        id="location"
+                        value="Abu Dhabi"
+                        class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors"
+                        placeholder="Enter location..."
+                    />
+                </div>
+            </div>
+            <p class="text-sm text-slate-500 mt-3">
+                Use <code class="bg-slate-100 px-2 py-1 rounded">{organization}</code> and <code class="bg-slate-100 px-2 py-1 rounded">{location}</code> in paragraphs for dynamic replacement
+            </p>
+        </div>
+
+        <!-- Edit Mode Toggle -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <button
+                id="toggleEditor"
+                class="flex items-center gap-2 px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+                Show Paragraph Editor
+            </button>
+        </div>
+
+        <!-- Paragraph Editor -->
+        <div id="paragraphEditor" class="bg-white rounded-lg shadow-sm p-6 mb-6 hidden">
+            <h2 class="text-xl font-bold text-slate-800 mb-4">Edit Paragraphs</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Opening Paragraph
+                    </label>
+                    <textarea
+                        id="para_opening"
+                        rows="4"
+                        class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors resize-y"
+                    >I'm writing to express my interest in the Software Engineer, General Interest position with your {location} team. What excites me most about this opportunity is the chance to work on mission-critical systems that directly impact real-world defense capabilities. Throughout my career, I've found the most rewarding work comes from tackling complex technical challenges where the stakes actually matter.</textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Experience Paragraph
+                    </label>
+                    <textarea
+                        id="para_experience"
+                        rows="5"
+                        class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors resize-y"
+                    >At RENXO Technologies, I've spent considerable time owning software deployments from concept through to customer hands. Working extensively with C#, Go, and Unity Engine, I've built systems that process significant amounts of data while maintaining the performance and reliability that users depend on. I've learned that successful software engineering isn't just about writing elegant code—it's about understanding the mission, making pragmatic trade-offs, and delivering solutions that work in the real world, not just in theory.</textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Collaboration Paragraph
+                    </label>
+                    <textarea
+                        id="para_collaboration"
+                        rows="5"
+                        class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors resize-y"
+                    >The cross-functional nature of this role is particularly appealing to me. I've consistently found myself collaborating across teams—working with backend engineers on API design, partnering with operations teams on monitoring and metrics, and translating user needs into technical specifications. When issues arise, I dig into root causes rather than applying quick fixes, because I've seen how shortcuts compound over time. My experience with distributed systems and real-time applications has taught me to think about scalability and reliability from day one.</textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Fit & Culture Paragraph
+                    </label>
+                    <textarea
+                        id="para_fit"
+                        rows="4"
+                        class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors resize-y"
+                    >What resonates with me about {organization}'s approach is the emphasis on execution and impact. I genuinely have a "Whatever It Takes" mindset—I'm comfortable diving into unfamiliar code bases, learning new systems quickly, and making sound engineering decisions even when information is incomplete. The 25% travel requirement doesn't concern me; some of my most valuable learning has happened when deploying and testing systems in actual operational environments rather than sanitized development settings.</textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Closing Paragraph
+                    </label>
+                    <textarea
+                        id="para_closing"
+                        rows="3"
+                        class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors resize-y"
+                    >I'm excited about the challenge of working on autonomous systems and mission software in {location}, and I'm prepared to pursue the necessary security clearance. I'd welcome the opportunity to discuss how my background in building scalable, data-intensive applications aligns with what your team is working to accomplish.</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <div class="flex gap-3 flex-wrap">
+                <button
+                    id="togglePreview"
+                    class="flex items-center gap-2 px-6 py-3 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors font-medium"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    Hide Preview
+                </button>
+                <button
+                    id="copyBtn"
+                    class="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                >
+                    Copy to Clipboard
+                </button>
+                <button
+                    id="downloadText"
+                    class="flex items-center gap-2 px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    Download as Text
+                </button>
+                <button
+                    id="downloadPDF"
+                    class="flex items-center gap-2 px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Download as PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div id="previewSection" class="bg-white rounded-lg shadow-sm p-8">
+            <h2 class="text-xl font-bold text-slate-800 mb-4">Preview</h2>
+            <div class="bg-slate-50 rounded-lg p-8 border border-slate-200">
+                <pre id="previewContent" class="preview-text text-sm text-slate-800"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get current date
+        function getCurrentDate() {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date().toLocaleDateString('en-US', options);
+        }
+
+        // Replace placeholders
+        function replacePlaceholders(text) {
+            const org = document.getElementById('organizationName').value;
+            const loc = document.getElementById('location').value;
+            return text.replace(/\{organization\}/g, org).replace(/\{location\}/g, loc);
+        }
+
+        // Generate cover letter
+        function generateCoverLetter() {
+            const org = document.getElementById('organizationName').value;
+            const opening = document.getElementById('para_opening').value;
+            const experience = document.getElementById('para_experience').value;
+            const collaboration = document.getElementById('para_collaboration').value;
+            const fit = document.getElementById('para_fit').value;
+            const closing = document.getElementById('para_closing').value;
+
+            return `JEMIN JOSEPH A M
+Deira, Dubai, UAE
+jeminjosepham@gmail.com — +971527717935
+linkedin.com/in/jemin-joseph
+
+${getCurrentDate()}
+
+Hiring Manager
+${org}
+
+${replacePlaceholders(opening)}
+
+${replacePlaceholders(experience)}
+
+${replacePlaceholders(collaboration)}
+
+${replacePlaceholders(fit)}
+
+${replacePlaceholders(closing)}
+
+Thank you for considering my application. I look forward to speaking with you about how I can contribute to your mission.
+
+Warm regards,
+Jemin Joseph A M`;
+        }
+
+        // Update preview
+        function updatePreview() {
+            document.getElementById('previewContent').textContent = generateCoverLetter();
+        }
+
+        // Toggle editor
+        let editorVisible = false;
+        document.getElementById('toggleEditor').addEventListener('click', function() {
+            editorVisible = !editorVisible;
+            const editor = document.getElementById('paragraphEditor');
+            editor.classList.toggle('hidden');
+            this.innerHTML = editorVisible 
+                ? '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg> Hide Paragraph Editor'
+                : '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg> Show Paragraph Editor';
+        });
+
+        // Toggle preview
+        let previewVisible = true;
+        document.getElementById('togglePreview').addEventListener('click', function() {
+            previewVisible = !previewVisible;
+            const preview = document.getElementById('previewSection');
+            preview.classList.toggle('hidden');
+            this.innerHTML = previewVisible 
+                ? '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg> Hide Preview'
+                : '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg> Show Preview';
+        });
+
+        // Copy to clipboard
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            navigator.clipboard.writeText(generateCoverLetter()).then(() => {
+                alert('Cover letter copied to clipboard!');
+            });
+        });
+
+        // Download as text
+        document.getElementById('downloadText').addEventListener('click', function() {
+            const content = generateCoverLetter();
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const org = document.getElementById('organizationName').value.replace(/\s+/g, '_');
+            a.download = `Coverletter_${org}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // Download as PDF
+        document.getElementById('downloadPDF').addEventListener('click', function() {
+            const content = generateCoverLetter();
+            const lines = content.split('\n');
+            const org = document.getElementById('organizationName').value;
+            
+            let html = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      line-height: 1.6;
+      max-width: 8.5in;
+      margin: 0.75in auto;
+      color: #000;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 1em;
+    }
+    .name {
+      font-weight: bold;
+      font-size: 14pt;
+    }
+    .contact {
+      font-size: 11pt;
+    }
+    .date {
+      margin: 1.5em 0;
+    }
+    .recipient {
+      margin-bottom: 1.5em;
+    }
+    p {
+      margin: 1em 0;
+      text-align: justify;
+    }
+    .signature {
+      margin-top: 2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="name">JEMIN JOSEPH A M</div>
+    <div class="contact">Deira, Dubai, UAE</div>
+    <div class="contact">jeminjosepham@gmail.com — +971527717935</div>
+    <div class="contact">linkedin.com/in/jemin-joseph</div>
+  </div>
+  
+  <div class="date">${getCurrentDate()}</div>
+  
+  <div class="recipient">
+    <div>Hiring Manager</div>
+    <div>${org}</div>
+  </div>
+`;
+
+            let inParagraph = false;
+            let skipLines = 7;
+            
+            for (let i = skipLines; i < lines.length; i++) {
+                const line = lines[i].trim();
+                
+                if (line === '') {
+                    if (inParagraph) {
+                        html += '</p>\n';
+                        inParagraph = false;
+                    }
+                } else if (line.startsWith('Hiring Manager') || line === org) {
+                    continue;
+                } else if (line.startsWith('Warm regards') || line.startsWith('Sincerely')) {
+                    html += `  <div class="signature">${line}</div>\n`;
+                } else if (line === 'Jemin Joseph A M') {
+                    html += `  <div>${line}</div>\n`;
+                } else {
+                    if (!inParagraph) {
+                        html += '  <p>';
+                        inParagraph = true;
+                    } else {
+                        html += ' ';
+                    }
+                    html += line;
+                }
+            }
+            
+            if (inParagraph) {
+                html += '</p>\n';
+            }
+            
+            html += `
+</body>
+</html>`;
+
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const printWindow = window.open(url, '_blank');
+            
+            if (printWindow) {
+                printWindow.onload = () => {
+                    setTimeout(() => {
+                        printWindow.print();
+                    }, 250);
+                };
+            }
+            
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        // Add event listeners for real-time updates
+        document.getElementById('organizationName').addEventListener('input', updatePreview);
+        document.getElementById('location').addEventListener('input', updatePreview);
+        document.getElementById('para_opening').addEventListener('input', updatePreview);
+        document.getElementById('para_experience').addEventListener('input', updatePreview);
+        document.getElementById('para_collaboration').addEventListener('input', updatePreview);
+        document.getElementById('para_fit').addEventListener('input', updatePreview);
+        document.getElementById('para_closing').addEventListener('input', updatePreview);
+
+        // Initial preview
+        updatePreview();
+    </script>
+</body>
+</html>
